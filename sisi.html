@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTalk - Inscription</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Couleurs principales */
+            --primary: hsl(270, 100%, 65%);
+            --secondary: hsl(180, 100%, 60%);
+            --accent: hsl(320, 100%, 70%);
+            
+            /* Couleurs de fond */
+            --background: hsl(220, 25%, 8%);
+            --card: hsl(220, 20%, 12%);
+            --muted: hsl(220, 15%, 18%);
+            
+            /* Couleurs spéciales */
+            --raven-purple: hsl(270, 100%, 65%);
+            --electric-cyan: hsl(180, 100%, 60%);
+            --neon-pink: hsl(320, 100%, 70%);
+            --glass-bg: hsla(220, 20%, 12%, 0.7);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary), hsl(270, 100%, 75%));
+            --gradient-electric: linear-gradient(135deg, var(--secondary), var(--accent));
+            --gradient-raven: linear-gradient(135deg, var(--raven-purple), var(--neon-pink));
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--background);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(101, 44, 179, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 255, 255, 0.1), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(255, 0, 179, 0.1), transparent 25%);
+        }
+
+        .logo {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .logo_i {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .corbeau {
+            font-size: 3rem;
+            background: var(--gradient-raven);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .slogant h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-raven);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .slogant p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .champs_saisir {
+            width: 100%;
+            max-width: 450px;
+            margin-top: 20px;
+        }
+
+        .champs_saisir_inter {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nom {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .nom label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .nom i {
+            position: absolute;
+            left: 15px;
+            top: 38px;
+            color: var(--muted);
+        }
+
+        .nom input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border-radius: 8px;
+            background: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .nom input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3);
+        }
+
+        .nom input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .checkbox input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .checkbox a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        .checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        #envoie {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: var(--gradient-raven);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        #envoie:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .connexion {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .connexion a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .connexion a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .champs_saisir_inter {
+                padding: 20px;
+            }
+            
+            .slogant h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body> 
+    <div class="logo">
+        <div class="logo_i">
+            <div class="corbeau"><i class="fa-solid fa-crow"></i></div>
+        </div>
+    </div>
+
+    <div class="slogant">
+        <h2>Welcome to UniTalk</h2>
+        <p>Créez votre compte pour commencer à vous connecter</p>
+    </div>
+
+    <section class="champs_saisir">
+        <div class="champs_saisir_inter">
+            <form action="" method="post">
+                <div class="nom">
+                    <label for="nom">Nom</label> <br>
+                    <i class="bi bi-person"></i>
+                    <input type="text" name="nom" id="nom" placeholder="Entrez votre nom " required>
+                </div>
+
+                <div class="nom">
+                    <label for="email">Email</label> <br>
+                    <i class="bi bi-envelope-at"></i>
+                    <input type="email" name="email" id="email" placeholder="Entrez votre email" required>
+                </div>
+            
+                <div class="nom">
+                    <label for="nom">Nom d'utilisateur</label> <br>
+                    <i class="bi bi-person"></i>
+                    <input type="text" name="user_name" id="user_name" placeholder="Entrez votre nom d'utilisateur " required>
+                </div>
+
+                <div class="nom">
+                    <label for="filiere">Filière</label> <br>
+                    <i class="fas fa-layer-group"></i>
+                    <input type="text" name="filiere" id="filiere" placeholder="Entrez votre filière " required>
+                </div>
+
+                <div class="nom">
+                    <label for="date_coche">Année de naissance</label> <br>
+                    <i class="bi bi-calendar-week"></i>
+                    <input type="date" name="date_naissance" id="date_naissance" required>
+                </div>
+
+                <div class="nom">
+                    <label for="mot_de_passe">Password</label> <br>
+                    <i class="bi bi-lock"></i>
+                    <input type="password" name="mot_de_passe" id="mot_de_passe" placeholder="Créer votre password " required>
+                </div>
+
+                <div class="checkbox">
+                    <input type="checkbox" name="case_coche" id="case_coche" value="1" required>
+                    <label for="case_coche" style="font-size: 11px;">J’accepte les Conditions d’utilisation et la Politique de confidentialité</label>
+                </div>
+
+                <div class="nom">
+                    <input type="submit" name="envoie" value="Créer mon compte" id="envoie">
+                </div>
+
+                <div class="connexion">
+                    <a href="#" style="font-size: 11px;">Avez-vous déjà un compte ? Se connecter</a>
+                </div>
+            </form>
+        </div>   
+    </section>
+
+    <script>
+        const change = document.getElementById("envoie");
+        change.onmouseout = function() {
+            change.value = "Créer mon compte";
+        };
+
+        change.onmouseover = function() {
+            change.value = "Create account";
+        };
+    </script> 
+</body>
+</html>
